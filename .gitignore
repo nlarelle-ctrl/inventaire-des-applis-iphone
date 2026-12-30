@@ -1,0 +1,8 @@
+# Résultats personnels : liste des applis de l’iPhone
+rapport-iphone.md
+etat-iphone-*/
+
+# Python
+__pycache__/
+venv*/
+.venv/
