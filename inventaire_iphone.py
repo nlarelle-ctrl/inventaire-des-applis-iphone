@@ -27,6 +27,7 @@ import json
 import os
 import plistlib
 import re
+import ssl
 import sys
 import time
 import unicodedata
@@ -459,11 +460,22 @@ async def collecter(udid=None, jumeler=False):
 
 # ------------------------------------------------------------------ App Store
 
+def contexte_https():
+    """Python de python.org sur macOS n'a pas toujours de certificats racine : ajoute ceux de certifi."""
+    contexte = ssl.create_default_context()
+    try:
+        import certifi
+        contexte.load_verify_locations(certifi.where())
+    except (ImportError, OSError):
+        pass
+    return contexte
+
+
 def interroger_store(parametres):
     url = "https://itunes.apple.com/lookup?" + urllib.parse.urlencode(parametres)
     for essai in range(3):
         try:
-            with urllib.request.urlopen(url, timeout=20) as r:
+            with urllib.request.urlopen(url, timeout=20, context=contexte_https()) as r:
                 return json.load(r).get("results", [])
         except urllib.error.HTTPError as e:
             if e.code not in (403, 429, 500, 502, 503) or essai == 2:
@@ -888,7 +900,9 @@ def principal(argv=None):
         for c in nouveaux:
             print(f"  [{c['gravite']}, {c['statut']}] {c['titre']}")
     if inv["illisible"]:
-        print("Non lu : " + ", ".join(inv["illisible"]))
+        print("Non lu :")
+        for section, erreur in inv["illisible"].items():
+            print(f"  {section} : {erreur}")
     print(f"Rapport : {f_rapport}")
 
 

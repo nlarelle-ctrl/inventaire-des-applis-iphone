@@ -2,7 +2,7 @@
 
 Relève par USB les applis, profils et journaux de crash d'un iPhone, signale les incohérences et compare avec le passage précédent. Le script est en lecture seule : il ne modifie rien sur l'iPhone.
 
-Il a été testé avec un appareil simulé, pas encore avec un véritable iPhone.
+Il a été lancé avec succès sur un iPhone sous iOS 27, relié à un Mac.
 
 ## Installation
 
